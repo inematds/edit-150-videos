@@ -5,3 +5,4 @@ minha-edicao*/
 !guia/assets/*.mp4
 *.mov
 .DS_Store
+*.codex.log

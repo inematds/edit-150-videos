@@ -1,5 +1,11 @@
 # Edição em lote: ensine seu jeito uma vez, a IA edita a pasta inteira
 
+[![Edição em lote: ensine uma vez e a IA edita a pasta inteira](guia/assets/banner.jpg)](https://inematds.github.io/edit-150-videos/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+📖 **Guia de uso:** https://inematds.github.io/edit-150-videos/guia/ · 🛠️ **Construir do zero:** [playbook](PLAYBOOK.md)
+
 ## O que é
 
 Você corrige a legenda num vídeo, e no próximo a IA erra de novo. Este kit gratuito guarda o seu jeito de editar num arquivo de regras,
@@ -62,6 +68,7 @@ Este kit serve para editar muitos vídeos de fala no mesmo padrão, sem repetir 
 - **[Lote](kit/fila.py)**: piloto, aceite, retomada, piso de disco e descanso do computador.
 - **[Medidor](kit/medir.py)**: consistência da pasta e pausas que o texto esconde.
 - **[5 pedidos prontos](prompts/)** e a **[skill](skill/edicao-em-lote/SKILL.md)** para a sua IA.
+- **[Playbook](PLAYBOOK.md)**: como construir do zero, da pasta vazia ao lote rodando.
 - **[Exemplo medido](exemplo/)** e **[30 testes](tests/test_kit.py)**.
 
 ## O que ele não faz
