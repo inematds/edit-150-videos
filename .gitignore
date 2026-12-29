@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+minha-edicao*/
+*.mp4
+!guia/assets/*.mp4
+*.mov
+.DS_Store

@@ -1,0 +1,5 @@
+{"nome": "momento-forte", "para": "Trecho de emoção ou história, em que o silêncio faz parte", "muda": {
+  "pausa_corta_s": {"valor": 1.8, "porque": "Num trecho de emoção o silêncio diz alguma coisa e não pode sumir."},
+  "pausa_deixa_s": {"valor": 1.0, "porque": "Um segundo inteiro deixa a frase forte assentar antes da próxima."},
+  "zoom_corte": {"valor": 1.0, "porque": "Aproximar a câmera a cada corte distrai de quem está contando."}
+}}

@@ -1,0 +1,8 @@
+{"nome": "aula", "para": "Aula ou explicação deitada, para o YouTube", "muda": {
+  "formato": {"valor": "16:9", "porque": "A aula é vista na tela grande, e o vídeo em pé corta o quadro."},
+  "pausa_corta_s": {"valor": 1.0, "porque": "Quem está aprendendo precisa de tempo para acompanhar a ideia."},
+  "pausa_deixa_s": {"valor": 0.6, "porque": "O respiro maior separa um assunto do outro na aula."},
+  "legenda_palavras": {"valor": 7, "porque": "Na tela larga cabe a frase inteira e ela cansa menos."},
+  "legenda_altura": {"valor": 0.9, "porque": "Embaixo ela não cobre o que está sendo mostrado na aula."},
+  "duracao_max_s": {"valor": 7200, "porque": "Aula pode ser longa, e o limite de reel não vale aqui."}
+}}
