@@ -8,7 +8,7 @@ from pathlib import Path
 from . import cerebro, comum, fila, medir
 
 RAIZ = Path(__file__).resolve().parent.parent
-PASTAS = ["aprender", "referencias", "meus/deram-certo", "meus/falharam", "bruto", "palavras", "pronto"]
+PASTAS = ["aprender", "referencias", "meus/deram-certo", "meus/falharam", "bruto", "palavras", "piloto", "pronto"]
 
 
 def novo(base):

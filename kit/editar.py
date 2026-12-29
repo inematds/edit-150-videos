@@ -5,6 +5,7 @@ direito onde você respirou.
 """
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -30,9 +31,15 @@ def plano(sil, total, v):
         t = total if b >= total - 0.05 else volta
     if total > t:
         trechos.append((t, total))
-    # corte no limite do quadro: imagem e som de cada trecho ficam do mesmo tamanho
-    certo = [(round(a * FPS), round(b * FPS)) for a, b in trechos]
-    return [(round(a / FPS, 6), round(b / FPS, 6)) for a, b in certo if b > a]
+    # corte no limite do quadro, sempre para fora: imagem e som do mesmo tamanho, sem comer fala
+    certo = []
+    for a, b in trechos:
+        a, b = math.floor(a * FPS + 1e-6), math.ceil(b * FPS - 1e-6)
+        if certo and a <= certo[-1][1]:
+            certo[-1][1] = max(b, certo[-1][1])
+        else:
+            certo.append([a, b])
+    return [(round(a / FPS, 6), round(b / FPS, 6)) for a, b in certo]
 
 
 def novo_tempo(t, trechos):
@@ -80,13 +87,14 @@ def legenda(palavras, trechos, v, saida):
            "OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\n"
            f"Style: L,DejaVu Sans,{letra},&H00FFFFFF,&H00100C0C,&H00100C0C,-1,1,{max(3, letra // 11)},0,5,60,60,0\n\n"
            "[Events]\nFormat: Layer, Start, End, Style, Text\n")
-    linhas, tempos = [], []
+    linhas, tempos, fim = [], [], sum(b - a for a, b in trechos)
     for b in blocos:
         tempos.append([novo_tempo(b[0]["start"], trechos), novo_tempo(b[-1]["end"], trechos),
                        " ".join(x["word"] for x in b)])
     for i, (a, b, txt) in enumerate(tempos):
         prox = tempos[i + 1][0] if i + 1 < len(tempos) else b + 0.3
-        b = min(max(b, a + 0.25), max(prox, a + 0.05))
+        a = max(0.0, min(a, fim - 0.25))   # a última palavra aparece mesmo se o texto a põe depois do fim
+        b = min(max(b, a + 0.25), max(prox, a + 0.05), fim)
         txt = re.sub(r"[{}\\]", "", txt).replace("\n", " ")
         linhas.append(f"Dialogue: 0,{_ass_tempo(a)},{_ass_tempo(b)},L,"
                       f"{{\\pos({w // 2},{round(h * v['legenda_altura'])})}}{txt}")
@@ -109,15 +117,30 @@ def _grafo_som(trechos, total):
     return p, "".join(f"[a{k}]" for k in range(len(trechos))) + f"concat=n={len(trechos)}:v=0:a=1"
 
 
-def editar(bruto, saida, v, palavras=None, trabalho=None, codificador="libx264", threads=0):
+def por_no_lugar(novo, destino, base):
+    """Troca o arquivo sem apagar o de antes, que vai para anteriores/."""
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    if destino.exists():
+        velha = Path(base) / "anteriores" / f"{destino.stem}-{comum.digital(destino)[:10]}.mp4"
+        velha.parent.mkdir(parents=True, exist_ok=True)
+        destino.replace(velha)
+    novo.replace(destino)
+
+
+def editar(bruto, saida, v, palavras=None, trabalho=None, codificador="libx264", threads=0, base=None):
     """Edita e devolve as medidas de antes e de depois."""
     bruto, saida = Path(bruto).absolute(), Path(saida).absolute()
     f = comum.ficha(bruto)
     if not f["audio"]:
         raise comum.Falha("não tem som: sem fala não há onde medir as pausas")
     sil = comum.silencios(bruto, v["silencio_db"], 0.2, f["duracao"])
-    if f["fim_imagem"] and f["duracao"] - f["fim_imagem"] > 1:
-        raise comum.Falha("a imagem acaba antes do som")
+    if f["fim_imagem"] and f["fim_imagem"] < f["duracao"]:       # o som passa do fim da imagem
+        t = f["fim_imagem"]
+        if any(a <= t + 0.1 and b >= f["duracao"] - 0.05 for a, b in sil):
+            sil = [(a, min(b, t)) for a, b in sil if a < t]      # é só silêncio: acaba junto
+            f["duracao"] = t
+        elif f["duracao"] - t > 0.1:
+            raise comum.Falha(f"a imagem acaba {f['duracao'] - t:.1f} s antes da fala")
     lufs0, pico0 = comum.volume(bruto)
     if lufs0 < -60:
         raise comum.Falha("o som está mudo")
@@ -139,7 +162,7 @@ def editar(bruto, saida, v, palavras=None, trabalho=None, codificador="libx264",
                "aresample=48000[ao]")
 
     n = len(trechos)
-    grafo = [f"[0:v]scale=iw*sar:ih,setsar=1,fps={FPS}:start_time=0,tpad=stop_mode=clone:stop_duration=1.2,split={n}"
+    grafo = [f"[0:v]scale=iw*sar:ih,setsar=1,fps={FPS}:start_time=0,tpad=stop_mode=clone:stop_duration=0.1,split={n}"
              + "".join(f"[q{k}]" for k in range(n))]
     imgs = ""
     for k, (a, b) in enumerate(trechos):
@@ -176,11 +199,7 @@ def editar(bruto, saida, v, palavras=None, trabalho=None, codificador="libx264",
     if erros:
         raise comum.Falha("não passou na conferência: " + "; ".join(erros))
     dig = comum.digital(tmp)
-    if saida.exists():                     # a versão de antes nunca é apagada
-        velha = saida.parent.parent.parent / "anteriores" / f"{saida.stem}-{comum.digital(saida)[:10]}.mp4"
-        velha.parent.mkdir(parents=True, exist_ok=True)
-        saida.replace(velha)
-    tmp.replace(saida)
+    por_no_lugar(tmp, saida, base or saida.parent)
     longas = [b - a for a, b in sil if b - a >= v["pausa_corta_s"]]
     return {"antes": {"duracao": round(f["duracao"], 2), "lufs": lufs0, "pico": pico0,
                       "maior_pausa": round(max([b - a for a, b in sil] or [0]), 2),

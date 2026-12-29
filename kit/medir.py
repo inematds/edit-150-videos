@@ -5,6 +5,8 @@ from . import cerebro, comum, editar, fila
 
 
 def _faixa(xs):
+    if not xs:
+        return None
     return {"menor": round(min(xs), 2), "meio": round(median(xs), 2), "maior": round(max(xs), 2),
             "espalha": round(max(xs) - min(xs), 2), "desvio": round(pstdev(xs), 2)}
 
@@ -20,7 +22,7 @@ def consistencia(base, estilo, saida=None):
         x = e.get(b.stem)
         if x and x["situacao"] == "erro" and x["regras"] == sig:
             erros[b.name] = x["erro"]
-        elif not fila.vale(base, estilo, b, x, sig, v):
+        elif not fila.vale(base, estilo, b, x, sig, v) or x["onde"] != "pronto":
             faltam.append(b.name)
         else:
             ok[b.name] = x
@@ -29,9 +31,7 @@ def consistencia(base, estilo, saida=None):
                 fora[b.name] = r
             if x["palavras_no_corte"]:
                 ouvir[b.name] = x["palavras_no_corte"]
-    if not ok:
-        raise comum.Falha("nenhum vídeo pronto com as regras de agora")
-    ruim = bool(fora or erros or faltam)
+    ruim = bool(fora or erros or faltam or not ok)
     rel = {"estilo": estilo, "veredito": "REPROVADO" if ruim else "APROVADO", "brutos": len(todos),
            "prontos": len(ok), "com_erro": erros, "faltam": faltam, "fora_da_regua": fora,
            "ouvir_palavras_no_corte": ouvir,
@@ -45,6 +45,8 @@ def consistencia(base, estilo, saida=None):
     print(f"== {rel['veredito']} == {len(ok)} de {len(todos)} vídeos prontos no estilo {estilo}")
     for nome, k, u in (("volume", "volume_lufs", "LUFS"), ("maior pausa", "maior_pausa_s", "s")):
         a, d = rel[k]["antes"], rel[k]["depois"]
+        if not a:
+            continue
         print(f"  {nome}: de {a['menor']} a {a['maior']} {u} antes; de {d['menor']} a {d['maior']} {u} depois")
     print(f"  tempo: {rel['minutos_que_entraram']} min entraram, {rel['minutos_que_sairam']} min saíram")
     for n, r in erros.items():

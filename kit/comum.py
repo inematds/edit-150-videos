@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 VIDEOS = (".mp4", ".mov", ".mkv", ".m4v", ".webm")
@@ -127,15 +128,20 @@ def inteiro(arquivo):
 def gravar_relatorio(caminho, dados):
     """Relatório nunca cai em cima de outro arquivo."""
     p = Path(caminho)
-    if p.suffix.lower() != ".json" or p.exists() or p.is_symlink():
+    try:
+        if p.suffix.lower() != ".json":
+            raise FileExistsError
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "x", encoding="utf-8") as f:      # "x" só cria; nunca abre o que já existe, nem atalho
+            f.write(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
+    except FileExistsError:
         raise Falha(f"não gravei o relatório em {p}: use um nome novo terminado em .json")
-    gravar_json(p, dados)
 
 
 def gravar_json(caminho, dados):
     """Grava inteiro ou não grava: queda no meio não deixa arquivo pela metade."""
     p = Path(caminho)
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(p.name + ".tmp")
-    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(p)
+    with tempfile.NamedTemporaryFile("w", dir=p.parent, suffix=".tmp", delete=False, encoding="utf-8") as f:
+        f.write(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
+    Path(f.name).replace(p)

@@ -77,7 +77,14 @@ class Plano(unittest.TestCase):
 
     def test_som_curto_entre_pausas_fica(self):
         t = editar.plano([(0.02, 1), (1.08, 2)], 3, dict(self.v, pausa_deixa_s=0))
-        self.assertTrue(any(a <= 1.03 and b >= 1.06 for a, b in t), t)
+        self.assertTrue(any(a <= 1.0 and b >= 1.08 for a, b in t), t)
+        t = editar.plano([(0.02, 1), (1.01, 2)], 3, dict(self.v, pausa_deixa_s=0))
+        self.assertTrue(any(a <= 1.0 and b >= 1.01 for a, b in t), t)
+
+    def test_ultima_palavra_aparece(self):
+        with tempfile.TemporaryDirectory() as d:
+            editar.legenda([{"word": "fim", "start": 2.4, "end": 2.7}], [(0, 2)], self.v, Path(d) / "l.ass")
+            self.assertIn("0:00:01.75,0:00:02.00", (Path(d) / "l.ass").read_text(encoding="utf-8"))
 
     def test_palavra_no_trecho_tirado_e_avisada(self):
         ps = [{"word": "a", "start": 1.4, "end": 1.8}, {"word": "b", "start": 1.0, "end": 1.4}]
@@ -174,21 +181,50 @@ class Lote(unittest.TestCase):
             self.assertEqual(main(["consistencia", str(self.b), "--estilo", "vertical", "--saida", str(self.b / alvo)]), 1)
         self.assertEqual(antes, (self.b / "bruto" / "f.mp4").read_bytes())
         self.assertIn("regras", (self.b / "cerebro.json").read_text(encoding="utf-8"))
+        for nome in ("r.json.tmp", "s.json"):                # nem por atalho
+            (self.d / nome).symlink_to(self.b / "bruto" / "f.mp4")
+        main(["consistencia", str(self.b), "--estilo", "vertical", "--saida", str(self.d / "r.json")])
+        main(["consistencia", str(self.b), "--estilo", "vertical", "--saida", str(self.d / "s.json")])
+        self.assertEqual(antes, (self.b / "bruto" / "f.mp4").read_bytes())
 
     def test_pronto_truncado_ou_apagado_nao_vale(self):
         fala(self.b / "bruto" / "f.mp4")
         self.assertEqual(self.roda(piloto=True), 0)
-        p = fila.caminho(self.b, "vertical", "f")
+        p = fila.caminho(self.b, "vertical", "f", "piloto")
         p.write_bytes(p.read_bytes()[: p.stat().st_size // 2])
         with self.assertRaises(SystemExit):
             fila.aprovar(self.b, "vertical")
-        with self.assertRaises(comum.Falha):
-            medir.consistencia(self.b, "vertical")
+        self.assertEqual(medir.consistencia(self.b, "vertical", self.d / "vazio.json"), 1)
+        self.assertEqual(json.loads((self.d / "vazio.json").read_text(encoding="utf-8"))["faltam"], ["f.mp4"])
         self.assertEqual(self.roda(piloto=True), 0)
         self.assertEqual(fila.aprovar(self.b, "vertical"), 0)
-        p.unlink()
+        fila.caminho(self.b, "vertical", "f").unlink()
         with self.assertRaises(SystemExit):
             fila.aprovar(self.b, "vertical")
+
+    def test_piloto_novo_so_troca_o_pronto_no_aceite(self):
+        for i in range(4):
+            fala(self.b / "bruto" / f"f{i}.mp4")
+        self.roda(piloto=True)
+        fila.aprovar(self.b, "vertical")
+        p = fila.caminho(self.b, "vertical", "f0")
+        antes = p.read_bytes()
+        self.cer["regras"][1]["valores"]["volume_lufs"] = -16
+        self.grava()
+        self.assertEqual(self.roda(piloto=True), 0)
+        self.assertEqual(p.read_bytes(), antes)
+        fila.aprovar(self.b, "vertical")
+        self.assertNotEqual(p.read_bytes(), antes)
+        self.assertIn(antes, [x.read_bytes() for x in (self.b / "anteriores").iterdir()])
+        fala(self.b / "bruto" / "f1.mp4", ganho=0.1)         # trocou um bruto do piloto: precisa de novo aceite
+        with self.assertRaises(SystemExit):
+            self.roda()
+
+    def test_imagem_que_acaba_antes_da_fala_da_erro(self):
+        comum.rodar(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=30:d=2.2", "-f", "lavfi",
+                     "-i", "aevalsrc='0.1*sin(2*PI*300*t)':s=48000:d=3", "-c:v", "libx264", self.b / "bruto" / "f.mp4"])
+        self.assertEqual(self.roda(), 1)
+        self.assertIn("antes da fala", fila.ler_estado(self.b, "vertical")["videos"]["f"]["erro"])
 
     def test_refazer_guarda_a_versao_de_antes(self):
         fala(self.b / "bruto" / "f.mp4")

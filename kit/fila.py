@@ -54,8 +54,9 @@ def _tranca(base):
     return t
 
 
-def caminho(base, estilo, nome):
-    return Path(base) / "pronto" / estilo / f"{nome}__{estilo}.mp4"
+def caminho(base, estilo, nome, onde="pronto"):
+    """O piloto fica em piloto/ e só vai para pronto/ quando você aprova."""
+    return Path(base) / onde / estilo / f"{nome}__{estilo}.mp4"
 
 
 def entrada(base, bruto, v):
@@ -66,9 +67,10 @@ def entrada(base, bruto, v):
 
 def vale(base, estilo, bruto, reg, sig, v):
     """O vídeo pronto é destas regras, deste bruto, e o arquivo está igual ao que passou na conferência."""
-    saida = caminho(base, estilo, bruto.stem)
-    return bool(reg and reg["situacao"] == "pronto" and reg["regras"] == sig and saida.exists()
-                and reg["bruto"] == entrada(base, bruto, v) and reg.get("arquivo") == comum.digital(saida))
+    if not reg or reg["situacao"] != "pronto" or reg["regras"] != sig:
+        return False
+    saida = caminho(base, estilo, bruto.stem, reg["onde"])
+    return bool(saida.exists() and reg["bruto"] == entrada(base, bruto, v) and reg.get("arquivo") == comum.digital(saida))
 
 
 def aprovar(base, estilo):
@@ -79,7 +81,12 @@ def aprovar(base, estilo):
     if not piloto or len(prontos) < len(piloto):
         raise SystemExit(f"o piloto tem {len(prontos)} de {len(piloto)} vídeos prontos com as regras de agora. "
                          "Rode: python3 -m kit lote <pasta> --estilo " + estilo + " --piloto")
-    e["aprovado"] = sig
+    for b in piloto:
+        reg = e["videos"][b.stem]
+        if reg["onde"] == "piloto":
+            editar.por_no_lugar(caminho(base, estilo, b.stem, "piloto"), caminho(base, estilo, b.stem), base)
+            reg["onde"] = "pronto"
+    e["aprovado"] = {"regras": sig, "itens": {b.stem: entrada(base, b, v) for b in piloto}}
     comum.gravar_json(_estado(base, estilo), e)
     print(f"piloto aprovado para '{estilo}' ({v['formato']}). Agora o lote pode rodar.")
     return 0
@@ -99,10 +106,13 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
     dobro = sorted({n for n in nomes if nomes.count(n) > 1})
     if dobro:
         raise SystemExit("dois brutos com o mesmo nome: " + ", ".join(dobro))
-    if not piloto and len(todos) > PILOTO and e.get("aprovado") != sig:
-        raise SystemExit("as regras deste estilo ainda não têm piloto aprovado.\n"
+    ap = e.get("aprovado") or {}
+    aceito = ap.get("regras") == sig and all(entrada(base, b, v) == ap["itens"][b.stem]
+                                             for b in todos if b.stem in ap["itens"])
+    if not piloto and len(todos) > PILOTO and not aceito:
+        raise SystemExit("falta aprovar o piloto (ele ainda não rodou, ou uma regra, um bruto ou um texto dele mudou).\n"
                          f"1. python3 -m kit lote {base} --estilo {estilo} --piloto\n"
-                         f"2. assista aos {PILOTO} vídeos em pronto/{estilo}/\n"
+                         f"2. assista aos {PILOTO} vídeos em piloto/{estilo}/\n"
                          f"3. python3 -m kit aprovar {base} --estilo {estilo}")
     if piloto:
         todos = todos[:PILOTO]
@@ -133,7 +143,8 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
         return True
 
     def um(b):
-        saida, pal = caminho(base, estilo, b.stem), _palavras(base, b)
+        onde = "piloto" if piloto else "pronto"
+        saida, pal = caminho(base, estilo, b.stem, onde), _palavras(base, b)
         if vale(base, estilo, b, e["videos"].get(b.stem), sig, v):
             with trava:
                 conta["ja_estava"] += 1
@@ -141,11 +152,11 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
         if not espera_vez():
             return
         ini = time.time()
-        reg = {"regras": sig}
+        reg = {"regras": sig, "onde": onde}
         try:
             reg["bruto"] = entrada(base, b, v)
             reg.update(editar.editar(b, saida, v, pal, trabalho, codificador,
-                                     max(1, (os.cpu_count() or 4) // paralelo)))
+                                     max(1, (os.cpu_count() or 4) // paralelo), base))
             reg["situacao"] = "pronto"
         except comum.Falha as x:
             reg.update(situacao="erro", erro=str(x))
