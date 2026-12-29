@@ -313,6 +313,10 @@ class Lote(unittest.TestCase):
         self.assertEqual(fila.aprovar(self.b, "aula"), 0)
         self.assertEqual(fila.lote(self.b, "aula", piso_gb=0), 0)
         self.assertEqual(self.roda(), 0)
+        (self.b / "bruto" / "aula" / "f.mp4").rename(self.b / "bruto" / "aula" / "outro.mp4")
+        with self.assertRaises(SystemExit):          # trocou o vídeo aprovado por outro: assiste de novo
+            fila.lote(self.b, "aula", piso_gb=0)
+        (self.b / "bruto" / "aula" / "outro.mp4").rename(self.b / "bruto" / "aula" / "f.mp4")
         for e, w in (("vertical", 1080), ("aula", 1920)):
             x = fila.ler_estado(self.b, e)["videos"]
             self.assertEqual([y["depois"]["largura"] for y in x.values()], [w])

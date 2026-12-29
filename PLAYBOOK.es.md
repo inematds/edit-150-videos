@@ -230,7 +230,7 @@ python3 -m kit pausas minha-edicao/bruto/v001.mp4 minha-edicao/palavras/v001.jso
 
 ## 5. Programación y monitoreo
 
-No hay programación: lo ejecutas cuando la carpeta se llena. El avance aparece en la pantalla, y el registro de cada video queda en
+No se ejecuta automáticamente: lo ejecutas cuando la carpeta se llena. El avance aparece en la pantalla, y el registro de cada video queda en
 `minha-edicao/estado/<estilo>.json`, con la situación, el tiempo y el error. Para detenerlo, `Ctrl+C`. Para continuar, el mismo comando.
 
 ## 6. Cuando algo salga mal

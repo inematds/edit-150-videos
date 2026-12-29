@@ -112,10 +112,11 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
     if dobro:
         raise SystemExit("dois brutos com o mesmo nome: " + ", ".join(dobro))
     ap = e.get("aprovado") or {}
-    aceito = ap.get("regras") == sig and all(entrada(base, b, v) == ap["itens"][b.stem]
-                                             for b in todos if b.stem in ap["itens"])
+    vistos = [b for b in todos if b.stem in ap.get("itens", {})]     # os aprovados que ainda estão na pasta, sem mudança
+    aceito = (ap.get("regras") == sig and len(vistos) >= min(PILOTO, len(todos))
+              and all(entrada(base, b, v) == ap["itens"][b.stem] for b in vistos))
     if not piloto and _exige_aceite and not aceito:          # vale até para grupo de 1 vídeo
-        raise SystemExit("falta aprovar o piloto (ele ainda não rodou, ou uma regra, um bruto ou um texto dele mudou).\n"
+        raise SystemExit("falta aprovar o piloto (ele ainda não rodou, ou uma regra, um vídeo ou um texto dele mudou).\n"
                          f"1. python3 -m kit lote {base} --estilo {estilo} --piloto\n"
                          f"2. assista aos vídeos em piloto/{estilo}/\n"
                          f"3. python3 -m kit aprovar {base} --estilo {estilo}")
