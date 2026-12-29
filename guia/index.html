@@ -499,6 +499,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .quadro.a span{left:10%;right:10%;bottom:9%}
 .quadro.m{box-shadow:inset 0 0 0 6px var(--line)}
 .prova-img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
+.fila{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.fila i{width:18px;height:30px;border:1px solid var(--mut);border-radius:4px}
+.fila i.p{background:var(--fill);border-color:var(--fill)}
+.fila i.x{background:#ef4444;border-color:#ef4444}
 @media(max-width:480px){.est{grid-template-columns:1fr}.tela6{gap:6px}}
 </style>
 </head>
@@ -531,7 +535,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="btn ghost" href="#parte-3">Ver o erro que só o olho pegou</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Precisa de um computador e do Claude Code, a IA que trabalha dentro dele.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis. Precisa de um computador e de um plano pago do Claude, que inclui o Claude Code, a IA que trabalha dentro dele.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ele faz quatro coisas: encurta pausas, enquadra o rosto, põe legenda e iguala o volume.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido em 28/12/2026: 150 gravações nossas, 150 prontas, 15,3 minutos de computador.</span></li>
 </ul>
@@ -586,12 +590,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="ir" href="#parte-1">Fazer agora, na etapa 1</a></article>
 <article class="passo">
 <header><span class="n">3</span><h3>Dê um estilo a cada tipo</h3></header>
-<div class="quem"><span class="tag prog">A IA</span><p>Olha a sua pasta e diz quantos tipos de vídeo há. Cada tipo herda o cérebro e muda pouco.</p></div>
+<div class="quem"><span class="tag prog">A IA</span><p>Olha a sua pasta, diz quantos tipos de vídeo há e separa cada tipo numa subpasta. Cada um herda o cérebro e muda pouco.</p></div>
 <p class="porque"><span>Por quê</span> O silêncio que atrapalha no reel é o que emociona numa história.</p>
 <a class="ir" href="#parte-2">Fazer agora, na etapa 2</a></article>
 <article class="passo">
 <header><span class="n">4</span><h3>Assista ao piloto</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Vê 3 vídeos prontos e comenta. Cada comentário vira regra, e os 3 são refeitos até você aprovar.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Vê 3 vídeos prontos de cada estilo e comenta. Cada comentário vira regra, e os 3 são refeitos até você aprovar.</p></div>
 <p class="porque"><span>Por quê</span> Corrigir em 3 é rápido. Descobrir o erro depois de cem é refazer cem.</p>
 <a class="ir" href="#parte-3">Fazer agora, na etapa 3</a></article>
 <article class="passo">
@@ -629,7 +633,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Rita separou aulas de quatro editores famosos para a IA aprender. O que ela faz primeiro?</p>
-<div class="ops"><button type="button" data-q="ok|Cada editor corta de um jeito. Com um só, as regras não brigam.">Escolhe um editor como base</button><button type="button" data-q="Quatro jeitos diferentes viram regras que se contradizem.">Usa os quatro, para a IA ter mais variedade</button><button type="button" data-q="O exemplo mostra o resultado, mas não o motivo do corte.">Troca as aulas por vídeos bonitos</button></div>
+<div class="ops"><button type="button" data-q="Quatro jeitos diferentes viram regras que se contradizem.">Usa os quatro, para a IA ter mais variedade</button><button type="button" data-q="ok|Cada editor corta de um jeito. Com um só, as regras não brigam.">Escolhe um editor como base</button><button type="button" data-q="O exemplo mostra o resultado, mas não o motivo do corte.">Troca as aulas por vídeos bonitos</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Por que toda regra precisa do porquê?</summary><p>Porque nenhuma regra prevê tudo. “Corte pausa longa” não diz o que fazer quando a pessoa está emocionada. “Corte pausa longa, porque ela perde quem está assistindo” deixa claro que ali a pausa fica.</p></details>
@@ -649,7 +653,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h4>Troque o tipo de vídeo e veja o que muda</h4>
 <div class="ops" data-grupo role="group" aria-label="Tipo de vídeo"><button type="button" data-ver="v">Fala direta</button><button type="button" data-ver="a">Aula</button><button type="button" data-ver="m">Momento forte</button></div>
 <div aria-live="polite">
-<div class="cx est" data-caso="v"><div class="quadro v" aria-hidden="true"><span></span></div><div><h5>Em pé, com ritmo</h5><p>Pausa a partir de 0,6 segundo é encurtada para 0,3. Legenda de 3 palavras por vez. Vídeo acima de 90 segundos volta para você decidir o que sai.</p></div></div>
+<div class="cx est" data-caso="v"><div class="quadro v" aria-hidden="true"><span></span></div><div><h5>Em pé, com ritmo</h5><p>Pausa a partir de 0,6 segundo é encurtada para 0,3. Legenda de 3 palavras por vez. Se depois dos cortes passar de 90 segundos, volta para você decidir o que sai.</p></div></div>
 <div class="cx est" data-caso="a"><div class="quadro a" aria-hidden="true"><span></span></div><div><h5>Deitada, com calma</h5><p>Só pausa de 1 segundo ou mais é encurtada, e sobra 0,6. Quem está aprendendo precisa de tempo. A legenda mostra 7 palavras, embaixo da tela.</p></div></div>
 <div class="cx est" data-caso="m"><div class="quadro m" aria-hidden="true"><span></span></div><div><h5>O silêncio fica</h5><p>Só pausa de 1,8 segundo ou mais é encurtada, e sobra 1 segundo inteiro. A imagem não se aproxima no corte, para não distrair da história.</p></div></div>
 </div>
@@ -657,11 +661,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Um estilo para cada tipo da sua pasta</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Olhe a pasta e me diga quantos tipos de vídeo há. Para cada um, mude só o necessário e me diga o motivo.”</p></div><div><h5>Aparece</h5><p>Uma linha por estilo, como <code>estilo vertical: ok (9:16, -14 LUFS, legenda sim)</code>. LUFS é a medida de volume dos aplicativos de vídeo.</p></div><div><h5>Se der errado</h5><p>Se a IA copiar todas as regras para dentro do estilo, peça para herdar. Regra copiada envelhece sozinha.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Olhe a pasta e me diga quantos tipos de vídeo há. Ponha cada tipo na subpasta do seu estilo. Mude só o necessário e me diga o motivo.”</p></div><div><h5>Aparece</h5><p>Uma linha por estilo, como <code>estilo vertical: ok (9:16, -14 LUFS, legenda sim)</code>. 9:16 é a tela em pé, e LUFS é a medida de volume dos aplicativos de vídeo.</p></div><div><h5>Se der errado</h5><p>Um vídeo de aula caiu com os reels? Mude-o de subpasta. Cada estilo só edita os seus.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
-<p>João conta no vídeo como perdeu o pai e fica 2 segundos em silêncio. Que estilo ele usa?</p>
-<div class="ops"><button type="button" data-q="ok|Sobra 1 segundo inteiro de silêncio, e a imagem não se mexe.">Momento forte</button><button type="button" data-q="Ela cortaria o silêncio para 0,3 segundo, e a frase perderia a força.">Fala direta</button><button type="button" data-q="Ela deixa o vídeo deitado e foi pensada para explicação.">Aula</button></div>
+<p>Lívia gravou em pé como quase fechou a loja. Antes do final, ela para 1,5 segundo e quer essa pausa inteira. Que estilo usa?</p>
+<div class="ops"><button type="button" data-q="Encurta toda pausa a partir de 0,6 segundo. A dela viraria 0,3.">Fala direta</button><button type="button" data-q="Encurta pausa a partir de 1 segundo e deixa o vídeo deitado.">Aula</button><button type="button" data-q="ok|Só mexe em pausa de 1,8 segundo ou mais. A de 1,5 fica inteira.">Momento forte</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Os três estilos foram testados do mesmo jeito?</summary><p>Não. O de fala direta rodou nos 150 vídeos. Aula e momento forte passaram nos testes do programa, mas ainda não editaram uma gravação longa nossa. Por isso o piloto vale para cada estilo.</p></details>
@@ -693,11 +697,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Os 3 vídeos do piloto passaram na conferência. Paulo está com pressa. O que ele faz?</p>
-<div class="ops"><button type="button" data-q="ok|A conferência mede som e formato. Rosto e legenda, só olhando.">Assiste aos 3 antes de aprovar</button><button type="button" data-q="Foi assim que a nossa legenda quase tapou a boca em 150 vídeos.">Aprova, porque os números estão certos</button><button type="button" data-q="O erro apareceria em todos, e todos teriam que ser refeitos.">Roda tudo e corrige no fim</button></div>
+<div class="ops"><button type="button" data-q="O erro apareceria em todos, e todos teriam que ser refeitos.">Roda tudo e corrige no fim</button><button type="button" data-q="Foi assim que a nossa legenda quase tapou a boca em 150 vídeos.">Aprova, porque os números estão certos</button><button type="button" data-q="ok|A conferência mede som e formato. Rosto e legenda, só olhando.">Assiste aos 3 antes de aprovar</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Três bastam?</summary><p>Bastam quando os vídeos se parecem. Se você mudou de câmera, de sala ou de roupa no meio, faça um piloto para cada grupo, porque a altura da boca muda junto.</p></details>
-<details><summary>A IA não pode olhar por mim?</summary><p>Ela olha os quadros e ajuda a achar problema. Mas quem sabe se aquilo é a sua cara é você, e o kit proíbe a IA de aprovar sozinha.</p></details>
+<details><summary>A IA não pode olhar por mim?</summary><p>Ela olha os quadros e ajuda a achar problema. Mas quem sabe se aquilo é a sua cara é você. As instruções do kit mandam a IA esperar você escrever “aprovado”. É uma ordem para ela, não um cadeado: o programa só confere se os 3 ficaram prontos.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a gráfica imprime uma prova do convite. O papel e a tinta podem estar perfeitos, com o nome da noiva errado.</p>
 <p class="guarde"><span>Guarde isto</span> O número diz se está no padrão. Só o olho diz se está bom.</p>
@@ -712,16 +716,16 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h4>Escolha o problema e veja o que o kit faz</h4>
 <div class="ops" data-grupo role="group" aria-label="O problema"><button type="button" data-ver="luz">Acabou a luz</button><button type="button" data-ver="alto">Um vídeo saiu alto demais</button><button type="button" data-ver="disco">O disco está enchendo</button><button type="button" data-ver="regra">Mudei uma regra</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="luz"><h5>Continua de onde parou</h5><p>Você repete o mesmo pedido. Os prontos ficam, e ele faz só os que faltam.</p></div>
-<div class="cx" data-caso="alto"><h5>Barrado, com o motivo escrito</h5><p>Aconteceu com 1 dos nossos 150: <code>não passou na conferência: pico -0.3 dBTP (máximo -1.0)</code>. É som perto de estourar. Ajustamos o programa, repetimos o pedido e ele refez só aquele.</p></div>
-<div class="cx" data-caso="disco"><h5>Para antes de encher</h5><p>Com menos de 60 GB livres, ele para, avisa e não apaga nada seu.</p></div>
-<div class="cx" data-caso="regra"><h5>Volta para o piloto</h5><p>A aprovação valia para as regras antigas. Você assiste a 3 de novo, e a versão anterior dos vídeos fica guardada.</p></div>
+<div class="cx" data-caso="luz"><h5>Continua de onde parou</h5><div class="fila" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Você repete o mesmo pedido. Os prontos ficam, e ele faz só os que faltam.</p></div>
+<div class="cx" data-caso="alto"><h5>Barrado, com o motivo escrito</h5><div class="fila" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="x"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div><p>Aconteceu com 1 dos nossos 150. O som estava perto de estourar: <code>não passou na conferência: pico -0.3 dBTP (máximo -1.0)</code>. Ajustamos o programa, repetimos o pedido e ele refez só aquele.</p></div>
+<div class="cx" data-caso="disco"><h5>Para antes de encher</h5><div class="fila" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Com menos de 60 GB livres, ele para, avisa e não apaga nada seu.</p></div>
+<div class="cx" data-caso="regra"><h5>Volta para o piloto</h5><div class="fila" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>A aprovação valia para as regras antigas. Você assiste a 3 de novo, e a versão anterior dos vídeos fica guardada.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">A pasta inteira editada e conferida</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Rode a pasta inteira e me avise só se parar.”</p></div><div><h5>Aparece</h5><p>Uma linha por vídeo, como <code>[4/150] v005.mp4: pronto em 31.0 s</code>.</p></div><div><h5>Se der errado</h5><p>A linha diz <code>erro</code> e o motivo. Os outros vídeos continuam.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Rode a pasta inteira deste estilo e me avise só se parar.”</p></div><div><h5>Aparece</h5><p>Uma linha por vídeo, como <code>[4/150] v005.mp4: pronto em 31.0 s</code>.</p></div><div><h5>Se der errado</h5><p>A linha diz <code>erro</code> e o motivo. Os outros vídeos continuam.</p></div></li>
 <li><div><h5>Você pede à IA</h5><p>“Confira a pasta e me mostre um quadro de 5 vídeos ao acaso.”</p></div><div><h5>Aparece</h5><p><code>== APROVADO == 150 de 150 vídeos prontos no estilo vertical</code></p></div><div><h5>Se der errado</h5><p>Ele lista os que faltam e os que estão fora da regra.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
@@ -767,7 +771,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="sub">O guia e o kit são grátis, e o kit não chama nenhum serviço cobrado por uso. Você paga só o plano do Claude que dá acesso ao Claude Code: confira o preço no site oficial. Não rodamos este kit com outra IA.</p>
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">Aprende o seu jeito, escreve as regras e lê os seus comentários. Gasta a cota, o limite de uso que já vem no seu plano.</p></div>
-<div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">Transcreve, corta, enquadra, põe legenda, iguala o volume e confere. Não gasta cota, com 3 vídeos ou com 150.</p></div>
+<div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">O kit corta, enquadra, põe legenda, iguala o volume e confere. A transcrição é feita antes, por outro programa, como o Whisper. Nada disso gasta cota.</p></div>
 <div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Nenhuma. O kit não pede chave de serviço pago.</p></div>
 </div>
 <table class="tabela">
@@ -791,8 +795,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ul class="lista sim">
 <li><div><strong>O Claude Code</strong><span>a IA que lê pastas e roda programas no seu computador, pedindo licença. Vem nos planos pagos do Claude.</span></div></li>
 <li><div><strong>Dois programas grátis: Python e FFmpeg</strong><span>o primeiro faz o kit rodar, e o segundo corta e monta o vídeo. A IA confere se você já tem e instala com o seu sim.</span></div></li>
-<li><div><strong>Um transcritor, para ter legenda</strong><span>o Whisper é grátis e roda no computador. Sem ele, o kit ainda corta, enquadra e iguala o volume.</span></div></li>
-<li><div><strong>Espaço no disco</strong><span>150 vídeos de até 1 minuto prontos ocuparam 4,1 GB. O kit para quando sobram menos de 60 GB, e esse limite você pode mudar.</span></div></li>
+<li><div><strong>Um transcritor, para ter legenda</strong><span>o Whisper é grátis, roda no computador e não vem no kit. Sem transcrição, desligue a legenda: o kit ainda corta, enquadra e iguala o volume.</span></div></li>
+<li><div><strong>Espaço no disco</strong><span>150 vídeos de até 1 minuto prontos ocuparam 4,3 GB. O kit para quando sobram menos de 60 GB, e esse limite você pode mudar.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -827,10 +831,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ul class="lista sim">
 <li><div><strong>Modelo de cérebro</strong><span>6 regras prontas, para você trocar pelas suas.</span></div></li>
 <li><div><strong>Três estilos</strong><span>fala direta, aula e momento forte.</span></div></li>
-<li><div><strong>5 pedidos prontos</strong><span>um por passo, para copiar e colar, e uma skill, que é a receita que a sua IA segue.</span></div></li>
+<li><div><strong>5 pedidos prontos</strong><span>para copiar e colar, na ordem, e uma skill, que é a receita que a sua IA segue.</span></div></li>
 <li><div><strong>Playbook</strong><span>como construir tudo do zero, da pasta vazia ao lote rodando.</span></div></li>
 <li><div><strong>O nosso exemplo</strong><span>o cérebro, os quadros do piloto e as medidas dos 150 vídeos.</span></div></li>
-<li><div><strong>30 testes</strong><span>conferem se o programa funciona no seu computador, sem gastar IA.</span></div></li>
+<li><div><strong>31 testes</strong><span>conferem se o programa funciona no seu computador, sem gastar IA.</span></div></li>
 </ul>
 </div>
 </div>
@@ -840,8 +844,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="kicker">Pegue o kit</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code numa pasta vazia.</p></li>
-<li><p>Cole o pedido. A IA lê o kit e explica o que ele faz e o que não faz.</p></li>
+<li><p>Crie uma pasta nova no computador. No <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">aplicativo do Claude</a> (página em inglês), entre com a sua conta, clique em <b>Code</b> no alto da barra lateral e escolha essa pasta.</p></li>
+<li><p>Cole o pedido. A IA diz em que pasta está, lê o kit e explica o que ele faz e o que não faz.</p></li>
 <li><p>Diga sim. Depois siga as <a href="#jeitos">4 etapas</a>, uma por vez.</p></li>
 </ol>
 <div class="pedido">
@@ -850,11 +854,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/edit-150-videos (README.md e skill/edicao-em-lote/SKILL.md). Me explique em linguagem simples o que ele faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
+<pre id="pedidoTxt">Primeiro me diga em que pasta você está e o que há nela. Depois leia o repositório https://github.com/inematds/edit-150-videos (README.md e skill/edicao-em-lote/SKILL.md). Me explique em linguagem simples o que ele faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
 
 Com o meu sim: baixe o kit, confira o que falta no meu computador, rode os testes e me mostre que passaram. Depois siga os pedidos da pasta prompts, um por vez, e pare no fim de cada um.
 
-Não apague nenhum vídeo meu, não use serviço pago e não publique nada sem me perguntar. Só libere a pasta inteira depois que eu assistir ao piloto e escrever "aprovado".</pre>
+Não apague nenhum vídeo meu, não use serviço pago e não publique nada sem me perguntar. Só libere cada estilo depois que eu assistir ao piloto dele e escrever "aprovado".</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -885,7 +889,7 @@ Não apague nenhum vídeo meu, não use serviço pago e não publique nada sem m
 <tr><th>Maior pausa de cada vídeo</th><td data-c="Entrou">de 0,42 a 1,24 s</td><td data-c="Saiu">de 0,31 a 0,45 s</td></tr>
 <tr><th>Duração somada</th><td data-c="Entrou">99,9 min</td><td data-c="Saiu">97,4 min</td></tr>
 </tbody></table></div>
-<p class="sub" style="font-size:.93rem">Rodado em 28/12/2026, em Linux, num computador de 20 núcleos com outros programas abertos. São gravações do avatar do Nei, de até 1 minuto, na mesma câmera. As medidas de cada vídeo estão na pasta de exemplo do kit.</p>
+<p class="sub" style="font-size:.93rem">Rodado em 28/12/2026, em Linux, num computador de 20 núcleos com outros programas abertos. São gravações do avatar do Nei, de até 1 minuto, na mesma câmera. As medidas de cada vídeo estão numa planilha, na pasta de exemplo do kit.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

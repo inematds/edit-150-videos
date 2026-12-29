@@ -28,13 +28,18 @@ def ler_estado(base, estilo):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"videos": {}, "aprovado": None}
 
 
-def brutos(base):
-    return sorted(p for p in (Path(base) / "bruto").iterdir()
+def brutos(base, estilo=None):
+    """Os vídeos de um estilo: bruto/<estilo>/ se a subpasta existe; senão, os que estão soltos em bruto/."""
+    pasta = Path(base) / "bruto"
+    if estilo and (pasta / estilo).is_dir():
+        pasta = pasta / estilo
+    return sorted(p for p in pasta.iterdir()
                   if p.suffix.lower() in comum.VIDEOS and not p.name.startswith("."))
 
 
 def _palavras(base, bruto):
-    p = Path(base) / "palavras" / f"{bruto.stem}.json"
+    """A transcrição fica no mesmo lugar do vídeo: bruto/aula/x.mp4 usa palavras/aula/x.json."""
+    p = Path(base) / "palavras" / bruto.parent.relative_to(Path(base) / "bruto") / f"{bruto.stem}.json"
     return p if p.exists() else None
 
 
@@ -76,7 +81,7 @@ def vale(base, estilo, bruto, reg, sig, v):
 def aprovar(base, estilo):
     v = cerebro.carregar(base, estilo)
     e, sig = ler_estado(base, estilo), cerebro.assinatura(v)
-    piloto = brutos(base)[:PILOTO]
+    piloto = brutos(base, estilo)[:PILOTO]
     prontos = [b for b in piloto if vale(base, estilo, b, e["videos"].get(b.stem), sig, v)]
     if not piloto or len(prontos) < len(piloto):
         raise SystemExit(f"o piloto tem {len(prontos)} de {len(piloto)} vídeos prontos com as regras de agora. "
@@ -99,9 +104,9 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
     v = cerebro.carregar(base, estilo)
     sig = cerebro.assinatura(v)
     e = ler_estado(base, estilo)
-    todos = brutos(base)
+    todos = brutos(base, estilo)
     if not todos:
-        raise SystemExit(f"nenhum vídeo em {base / 'bruto'}")
+        raise SystemExit(f"nenhum vídeo em {base / 'bruto' / estilo} nem solto em {base / 'bruto'}")
     nomes = [b.stem for b in todos]
     dobro = sorted({n for n in nomes if nomes.count(n) > 1})
     if dobro:

@@ -41,10 +41,10 @@ edit-150-videos/
 ├── prompts/             os 5 pedidos, na ordem
 ├── skill/               a receita que a sua IA segue
 ├── exemplo/             o nosso cérebro e as medidas dos 150 vídeos
-├── tests/               30 testes
+├── tests/               31 testes
 └── minha-edicao/        criada por você (fora do Git)
     ├── aprender/  referencias/  meus/deram-certo/  meus/falharam/
-    ├── bruto/  palavras/
+    ├── bruto/<estilo>/  palavras/<estilo>/   (ou soltos, se for um estilo só)
     ├── cerebro.json  estilos/
     └── piloto/  pronto/  anteriores/  estado/
 ```
@@ -60,7 +60,7 @@ git clone https://github.com/inematds/edit-150-videos && cd edit-150-videos
 python3 -m unittest
 ```
 
-**Conferência:** a última linha diz `OK`, com 30 testes. Aqui levou 25 segundos.
+**Conferência:** a última linha diz `OK`, com 31 testes. Aqui levou 25 segundos.
 
 Vai construir em vez de baixar? Peça ao Claude Code, numa pasta vazia, um módulo por vez, na ordem dos passos abaixo. Use este começo:
 
@@ -80,7 +80,7 @@ python3 -m kit novo minha-edicao
 **Conferência:** `pasta pronta: minha-edicao`
 
 Ponha em `aprender/` aulas de **um** editor; em `referencias/`, o visual que você admira; em `meus/`, de 3 a 5 vídeos seus que deram certo e de
-3 a 5 que falharam; em `bruto/`, os vídeos a editar.
+3 a 5 que falharam; em `bruto/`, os vídeos a editar. Há mais de um tipo? Use uma subpasta por estilo: `bruto/vertical/`, `bruto/aula/`.
 
 ### Passo 3: o cérebro
 
@@ -133,7 +133,7 @@ Pedido: [`prompts/03-estilos.md`](prompts/03-estilos.md). O estilo de momento fo
 
 **Objetivo:** a legenda saber quando cada palavra é dita. **Quem faz:** ⚙️
 
-Um arquivo por vídeo, com o mesmo nome: `bruto/v001.mp4` → `palavras/v001.json`. Serve o JSON do Whisper com tempo por palavra, ou uma lista
+Um arquivo por vídeo, com o mesmo nome: `bruto/v001.mp4` → `palavras/v001.json`, e `bruto/aula/x.mp4` → `palavras/aula/x.json`. Serve o JSON do Whisper com tempo por palavra, ou uma lista
 `[{"word": "Oi", "start": 0.1, "end": 0.3}]`. Com o Whisper instalado, o comando é:
 
 ```bash
@@ -162,6 +162,8 @@ Teste com: som que começa atrasado, celular gravado em pé, arquivo cortado no 
 ### Passo 7: o piloto
 
 **Objetivo:** ver com os seus olhos o que o número não mostra. **Quem faz:** ⚙️ edita, 🧠 assiste
+
+Um piloto para cada estilo. O exemplo é com o `vertical`.
 
 ```bash
 python3 -m kit lote minha-edicao --estilo vertical --piloto
@@ -192,7 +194,7 @@ python3 -m kit lote minha-edicao --estilo vertical --paralelo 4
 ```text
 Escreva fila.py. O lote só roda com o piloto aprovado, e o aceite vale para aquelas regras e aqueles arquivos: mudou um, o piloto volta. Guarde um
 registro por vídeo, gravado de uma vez só, para retomar depois de uma queda. Um vídeo com erro não para os outros. Pare com menos de 60 GB livres, sem
-apagar nada. A cada 4 h, descanse 30 min. Dois lotes na mesma pasta ao mesmo tempo: recuse. Ao refazer, a versão antiga vai para anteriores/.
+apagar nada. A cada 4 h, descanse 30 min. Vídeos em bruto/<estilo>/ só entram no lote daquele estilo. Dois lotes na mesma pasta ao mesmo tempo: recuse. Ao refazer, a versão antiga vai para anteriores/.
 ```
 
 ### Passo 9: a conferência

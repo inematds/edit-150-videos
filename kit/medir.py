@@ -17,7 +17,7 @@ def consistencia(base, estilo, saida=None):
     sig = cerebro.assinatura(v)
     e = fila.ler_estado(base, estilo)["videos"]
     ok, erros, faltam, fora, ouvir = {}, {}, [], {}, {}
-    todos = fila.brutos(base)
+    todos = fila.brutos(base, estilo)
     for b in todos:
         x = e.get(b.stem)
         if x and x["situacao"] == "erro" and x["regras"] == sig:

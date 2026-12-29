@@ -69,7 +69,7 @@ Este kit serve para editar muitos vídeos de fala no mesmo padrão, sem repetir 
 - **[Medidor](kit/medir.py)**: consistência da pasta e pausas que o texto esconde.
 - **[5 pedidos prontos](prompts/)** e a **[skill](skill/edicao-em-lote/SKILL.md)** para a sua IA.
 - **[Playbook](PLAYBOOK.md)**: como construir do zero, da pasta vazia ao lote rodando.
-- **[Exemplo medido](exemplo/)** e **[30 testes](tests/test_kit.py)**.
+- **[Exemplo medido](exemplo/)**, com a [planilha dos 150 vídeos](exemplo/prova/medidas-por-video.csv), e **[31 testes](tests/test_kit.py)**.
 
 ## O que ele não faz
 
@@ -88,7 +88,10 @@ git clone https://github.com/inematds/edit-150-videos && cd edit-150-videos
 python3 -m unittest -v
 ```
 
-A legenda precisa do tempo de cada palavra em `palavras/<nome do vídeo>.json`, no formato `[{"word", "start", "end"}]` ou no JSON do Whisper com
+Todos os vídeos são do mesmo tipo? Deixe-os soltos em `bruto/`. Há reels e aulas? Ponha cada grupo em `bruto/<estilo>/` (por exemplo,
+`bruto/aula/`): cada estilo edita só os seus e tem piloto próprio.
+
+Prepare a transcrição **antes** do piloto. A legenda precisa do tempo de cada palavra em `palavras/<nome do vídeo>.json` (ou `palavras/<estilo>/<nome>.json`), no formato `[{"word", "start", "end"}]` ou no JSON do Whisper com
 tempo por palavra. Sem isso, desligue a regra `legenda`.
 
 Nada seu é apagado: o bruto só é lido, a versão refeita manda a antiga para `anteriores/`, e com menos de 60 GB livres o lote para e avisa
@@ -97,10 +100,11 @@ Nada seu é apagado: o bruto só é lido, a versão refeita manda a antiga para 
 ## O processo, do início ao fim
 
 1. 🧠 Criar a pasta: `python3 -m kit novo minha-edicao`
-2. 🧠 Ensinar o cérebro com `prompts/02-aprender.md` e conferir: `python3 -m kit conferir minha-edicao`
-3. ⚙️ Piloto: `python3 -m kit lote minha-edicao --estilo vertical --piloto`
-4. 🧠 Assistir em `piloto/vertical/`, virar comentário em regra e aprovar: `python3 -m kit aprovar minha-edicao --estilo vertical`
-5. ⚙️ Lote: `python3 -m kit lote minha-edicao --estilo vertical --paralelo 4`
-6. ⚙️ Conferir: `python3 -m kit consistencia minha-edicao --estilo vertical`
+2. 🧠 Pôr os vídeos em `bruto/` ou `bruto/<estilo>/` e as transcrições em `palavras/`, no mesmo lugar
+3. 🧠 Ensinar o cérebro com `prompts/02-aprender.md` e conferir: `python3 -m kit conferir minha-edicao`
+4. ⚙️ Piloto, um por estilo: `python3 -m kit lote minha-edicao --estilo vertical --piloto`
+5. 🧠 Assistir em `piloto/vertical/`, virar comentário em regra e aprovar: `python3 -m kit aprovar minha-edicao --estilo vertical`
+6. ⚙️ Lote: `python3 -m kit lote minha-edicao --estilo vertical --paralelo 4`
+7. ⚙️ Conferir (usa as medidas guardadas de cada vídeo e recusa arquivo que mudou depois): `python3 -m kit consistencia minha-edicao --estilo vertical`
 
 Feito para a comunidade · [INEMA.CLUB](https://inema.club) · Licença MIT

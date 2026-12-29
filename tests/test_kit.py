@@ -295,6 +295,23 @@ class Lote(unittest.TestCase):
         self.assertEqual(self.roda(paralelo=1, trabalha_h=1e-9, descansa_min=30, _dorme=d.append), 0)
         self.assertEqual(d, [1800.0, 1800.0])
 
+    def test_cada_estilo_edita_so_os_seus(self):
+        (self.b / "bruto" / "aula").mkdir()
+        fala(self.b / "bruto" / "f.mp4")
+        fala(self.b / "bruto" / "aula" / "f.mp4", ganho=0.1)     # mesmo nome, outro vídeo
+        self.assertEqual([p.parent.name for p in fila.brutos(self.b, "vertical")], ["bruto"])
+        self.assertEqual([p.parent.name for p in fila.brutos(self.b, "aula")], ["aula"])
+        for pasta, palavra in (("", "reel"), ("aula", "aula")):
+            (self.b / "palavras" / pasta).mkdir(exist_ok=True)
+            (self.b / "palavras" / pasta / "f.json").write_text(palavra)
+        self.assertEqual([fila._palavras(self.b, fila.brutos(self.b, e)[0]).read_text() for e in ("vertical", "aula")],
+                         ["reel", "aula"])
+        self.assertEqual(fila.lote(self.b, "aula", piso_gb=0), 0)
+        self.assertEqual(self.roda(), 0)
+        for e, w in (("vertical", 1080), ("aula", 1920)):
+            x = fila.ler_estado(self.b, e)["videos"]
+            self.assertEqual([y["depois"]["largura"] for y in x.values()], [w])
+
     def test_dois_lotes_na_mesma_pasta(self):
         fala(self.b / "bruto" / "f.mp4")
         (self.b / "estado").mkdir()
