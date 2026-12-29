@@ -145,7 +145,8 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
     def um(b):
         onde = "piloto" if piloto else "pronto"
         saida, pal = caminho(base, estilo, b.stem, onde), _palavras(base, b)
-        if vale(base, estilo, b, e["videos"].get(b.stem), sig, v):
+        reg = e["videos"].get(b.stem)
+        if vale(base, estilo, b, reg, sig, v) and (piloto or reg["onde"] == "pronto"):
             with trava:
                 conta["ja_estava"] += 1
             return

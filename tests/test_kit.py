@@ -220,6 +220,16 @@ class Lote(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.roda()
 
+    def test_lote_so_conta_o_que_esta_em_pronto(self):
+        for i in range(4):
+            fala(self.b / "bruto" / f"f{i}.mp4")
+        self.roda(piloto=True)
+        fila.aprovar(self.b, "vertical")
+        fila.caminho(self.b, "vertical", "f0").unlink()
+        self.roda(piloto=True)                               # f0 fica só em piloto/
+        self.assertEqual(self.roda(), 0)
+        self.assertEqual(medir.consistencia(self.b, "vertical"), 0)
+
     def test_imagem_que_acaba_antes_da_fala_da_erro(self):
         comum.rodar(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=30:d=2.2", "-f", "lavfi",
                      "-i", "aevalsrc='0.1*sin(2*PI*300*t)':s=48000:d=3", "-c:v", "libx264", self.b / "bruto" / "f.mp4"])
