@@ -91,7 +91,7 @@ python3 -m unittest -v
 ¿Todos los videos son del mismo tipo? Déjalos sueltos en `bruto/`. ¿Hay reels y clases? Pon cada grupo en `bruto/<estilo>/` (por ejemplo,
 `bruto/aula/`): cada estilo edita solo los suyos y tiene su propio piloto.
 
-Prepara la transcripción **antes** del piloto. Los subtítulos necesitan el tiempo de cada palabra en `palavras/<nome do vídeo>.json` (o `palavras/<estilo>/<nome>.json`), en el formato `[{"word", "start", "end"}]` o en el JSON de Whisper con
+Prepara la transcripción **antes** del piloto. Los subtítulos necesitan el tiempo de cada palabra en `palavras/<nombre del video>.json` (o `palavras/<estilo>/<nombre>.json`), en el formato `[{"word", "start", "end"}]` o en el JSON de Whisper con
 tiempo por palabra. Sin eso, desactiva la regla `legenda`.
 
 No se borra nada tuyo: el material en bruto solo se lee, la versión rehecha envía la anterior a `anteriores/`, y con menos de 60 GB libres el lote se detiene y avisa

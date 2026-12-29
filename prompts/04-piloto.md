@@ -7,5 +7,5 @@ Transcreva os vídeos de bruto/vertical/ no meu computador, com o tempo de cada 
 Rode o piloto: python3 -m kit lote minha-edicao --estilo vertical --piloto
 Tire 3 quadros de cada vídeo pronto e me mostre lado a lado. Olhe você também: rosto inteiro? boca livre? legenda certa?
 Eu assisto e comento. Cada comentário meu vira uma regra em cerebro.json, com o porquê. Rode o piloto de novo.
-Só rode python3 -m kit aprovar minha-edicao --estilo vertical quando eu escrever "aprovado".
+Só rode python3 -m kit aprovar minha-edicao --estilo vertical quando eu escrever "aprovado" (ou "approved", ou "aprobado").
 ```

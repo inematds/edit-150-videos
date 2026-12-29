@@ -60,12 +60,12 @@ your style and read your comments. Editing the folder is your computer's job and
 
 ## What's in the kit
 
-This kit is for editing many talking videos to the same standard, without repeating corrections. For that, you get:
+This kit is for editing many talking-head videos to the same standard, without repeating corrections. For that, you get:
 
 - **[Brain](modelos/cerebro.json)**: a template with 6 rules, each with its reason. A rule without a reason, or two rules that clash, won't pass.
 - **[Three styles](modelos/estilos/)**: vertical, lesson, and strong moment, where the silence stays.
 - **[Editor](kit/editar.py)**: pauses, framing, captions, and volume for one video.
-- **[Batch](kit/fila.py)**: pilot, approval, resume, disk floor, and computer rest breaks.
+- **[Batch](kit/fila.py)**: pilot, approval, resume, minimum free disk space, and computer rest breaks.
 - **[Meter](kit/medir.py)**: consistency across the folder and pauses that the text hides.
 - **[5 ready-made prompts](prompts/)** and the **[skill](skill/edicao-em-lote/SKILL.md)** for your AI.
 - **[Playbook](PLAYBOOK.en.md)**: how to build from scratch, from an empty folder to a running batch.
@@ -91,7 +91,7 @@ python3 -m unittest -v
 Are all your videos the same type? Leave them loose in `bruto/`. Do you have reels and lessons? Put each group in `bruto/<estilo>/` (for example,
 `bruto/aula/`): each style edits only its own videos and has its own pilot.
 
-Prepare the transcript **before** the pilot. Captions need the timing of each word in `palavras/<nome do vídeo>.json` (or `palavras/<estilo>/<nome>.json`), in the format `[{"word", "start", "end"}]` or in Whisper's JSON with
+Prepare the transcript **before** the pilot. Captions need the timing of each word in `palavras/<video name>.json` (or `palavras/<style>/<name>.json`), in the format `[{"word", "start", "end"}]` or in Whisper's JSON with
 word-level timing. Without it, turn off the `legenda` rule.
 
 Nothing of yours gets deleted: the raw footage is only read, a redone version sends the old one to `anteriores/`, and with less than 60 GB free the batch stops and warns you

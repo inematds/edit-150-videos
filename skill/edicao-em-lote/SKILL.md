@@ -14,7 +14,7 @@ A pessoa ensina o jeito dela uma vez. Você guarda em `cerebro.json` e aplica ig
 3. **Um professor por estilo.** Aulas que discordam: mostre as duas e deixe a pessoa escolher.
 4. **Correção vira regra.** Mude `cerebro.json`, nunca só o vídeo. Um comentário vale para todos os próximos.
 5. **O número não vê tudo.** A régua aprova volume, pausa e formato. Boca tapada e rosto cortado só o olho pega: por isso o piloto.
-6. **Só a pessoa aprova o piloto.** Nunca rode `aprovar` sem ela escrever que aprovou.
+6. **Só a pessoa aprova o piloto.** Nunca rode `aprovar` sem ela escrever que aprovou, em qualquer idioma. Fale no idioma da pessoa e traduza as mensagens do programa.
 7. **Um grupo por estilo.** Vídeos de tipos diferentes ficam em `bruto/<estilo>/`, com piloto, aceite e lote próprios. Transcrição no mesmo lugar: `palavras/<estilo>/`.
 8. **O som manda no corte.** A transcrição esconde a maior parte das pausas (`python3 -m kit pausas`).
 9. **Bruto é intocável.** Não apague, não renomeie, não grave por cima. Mudar de subpasta, só com o sim da pessoa. Faltou disco: pare e pergunte.

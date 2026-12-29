@@ -128,6 +128,7 @@ class Lote(unittest.TestCase):
 
     def roda(self, **k):
         k.setdefault("piso_gb", 0)
+        k.setdefault("_exige_aceite", len(fila.brutos(self.b, "vertical")) > fila.PILOTO)   # os testes curtos pulam o aceite
         return fila.lote(self.b, "vertical", **k)
 
     def test_ponta_a_ponta(self):
@@ -306,6 +307,10 @@ class Lote(unittest.TestCase):
             (self.b / "palavras" / pasta / "f.json").write_text(palavra)
         self.assertEqual([fila._palavras(self.b, fila.brutos(self.b, e)[0]).read_text() for e in ("vertical", "aula")],
                          ["reel", "aula"])
+        with self.assertRaises(SystemExit):          # 1 vídeo só também espera o aceite
+            fila.lote(self.b, "aula", piso_gb=0)
+        self.assertEqual(fila.lote(self.b, "aula", piso_gb=0, piloto=True), 0)
+        self.assertEqual(fila.aprovar(self.b, "aula"), 0)
         self.assertEqual(fila.lote(self.b, "aula", piso_gb=0), 0)
         self.assertEqual(self.roda(), 0)
         for e, w in (("vertical", 1080), ("aula", 1920)):

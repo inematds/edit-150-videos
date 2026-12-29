@@ -163,7 +163,7 @@ Teste com: som que começa atrasado, celular gravado em pé, arquivo cortado no 
 
 **Objetivo:** ver com os seus olhos o que o número não mostra. **Quem faz:** ⚙️ edita, 🧠 assiste
 
-Um piloto para cada estilo. O exemplo é com o `vertical`.
+Um piloto para cada estilo, mesmo que ele tenha menos de 3 vídeos. O exemplo é com o `vertical`.
 
 ```bash
 python3 -m kit lote minha-edicao --estilo vertical --piloto

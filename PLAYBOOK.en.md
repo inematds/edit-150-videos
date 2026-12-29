@@ -65,7 +65,7 @@ python3 -m unittest
 Going to build it instead of downloading? Ask Claude Code, in an empty folder, for one module at a time, in the order of the steps below. Use this opening:
 
 ```text
-Let's build a batch editor for talking videos in Python 3.10, using only the standard library and FFmpeg. The original videos
+Let's build a batch editor for talking-head videos in Python 3.10, using only the standard library and FFmpeg. The original videos
 are never changed, renamed, or deleted. Write the test before each function. Stop at the end of each module and show me the tests.
 ```
 
@@ -140,30 +140,32 @@ One file per video, with the same name: `bruto/v001.mp4` → `palavras/v001.json
 whisper minha-edicao/bruto/*.mp4 --language pt --word_timestamps True --output_format json --output_dir minha-edicao/palavras
 ```
 
+`--language pt` matches our Portuguese recordings. For audio in English, use `--language en`.
+
 In our test the transcripts were already done, so we did **not** measure this command. Without a transcript, set `legenda` to `false`.
 
-### Step 6: editing one video
+### Step 6: edit one video
 
-**Goal:** pauses, framing, captions, and volume, in that order, in a new file. **Who does it:** ⚙️
+**Goal:** pause, framing, caption, and volume, in this order, in a new file. **Who does it:** ⚙️
 
-The heart is `plano()`, in [`kit/editar.py`](kit/editar.py): a long silence becomes a short breath, half on each side, and the cut always lands on a
-frame boundary, rounding outward, without eating any speech.
+The core is `plano()`, in [`kit/editar.py`](kit/editar.py): a long silence becomes a short breath, half on each side, and the cut always lands on a
+frame boundary, rounded outward, without clipping speech.
 
 **To build it:** ask Claude Code:
 
 ```text
-Write editar.py. Find silence by sound (silencedetect), not by the transcript. Build the list of segments to keep and cut picture and sound using the
-same list. Crop to the requested format with the face at foco_x, alternate a slight zoom-in at each cut, write the captions in ASS with few
-words and a break at each period, and even out the volume with two-pass loudnorm. At the end, measure the finished file and reject anything that broke a rule: format,
-volume, peak, leftover pause, sound and picture ending at different times. A rejected file doesn't go into the final folder.
-Test with: sound that starts late, a phone video shot upright, a file cut off halfway, a name with spaces and quotes, a video with no sound.
+Write editar.py. Find silence by the sound (silencedetect), not by the transcript. Build the list of segments to keep and cut picture and sound using the
+same list. Crop to the requested format with the face at foco_x, alternate a slight zoom-in at each cut, write the caption in ASS with few
+words and a break at the period, and level the volume with two-pass loudnorm. At the end, measure the finished file and fail anything that broke a rule: format,
+volume, peak, leftover pause, sound and picture ending at different times. A failed file doesn't go to the final folder.
+Test with: sound that starts late, a phone video shot vertically, a file cut off halfway, a name with spaces and quotes, a video with no sound.
 ```
 
 ### Step 7: the pilot
 
 **Goal:** see with your own eyes what the numbers don't show. **Who does it:** ⚙️ edits, 🧠 watches
 
-One pilot for each style. The example uses `vertical`.
+One pilot for each style, even if it has fewer than 3 videos. The example uses `vertical`.
 
 ```bash
 python3 -m kit lote minha-edicao --estilo vertical --piloto
@@ -171,7 +173,7 @@ python3 -m kit lote minha-edicao --estilo vertical --piloto
 
 **Check:** `3 prontos, 0 já estavam, 0 com erro`, and three files in `piloto/vertical/`.
 
-Watch with sound and without. Each comment becomes a rule in the brain ([`prompts/04-piloto.md`](prompts/04-piloto.md)). Run it again until you like it, and then:
+Watch with sound and without sound. Each comment becomes a rule in the brain ([`prompts/04-piloto.md`](prompts/04-piloto.md)). Run it again until you like it, and then:
 
 ```bash
 python3 -m kit aprovar minha-edicao --estilo vertical
@@ -192,14 +194,14 @@ python3 -m kit lote minha-edicao --estilo vertical --paralelo 4
 **To build it:** ask Claude Code:
 
 ```text
-Write fila.py. The batch only runs with an approved pilot, and the approval holds for those rules and those files: if one changes, the pilot is required again. Keep a
-record per video, written in a single operation, so it can resume after a crash. A video with an error doesn't stop the others. Stop when there's less than 60 GB free, without
-deleting anything. Every 4 h, rest for 30 min. Videos in bruto/<estilo>/ only go into the batch for that style. Two batches on the same folder at the same time: refuse. When redoing a video, the old version goes to anteriores/.
+Write fila.py. The batch only runs with an approved pilot, and the approval applies to those rules and those files: if one changes, the pilot is required again. Keep one
+record per video, written all at once, so it can resume after a crash. A video with an error doesn't stop the others. Stop when there's less than 60 GB free, without
+deleting anything. Every 4 h, rest for 30 min. Videos in bruto/<estilo>/ only go into that style's batch. Two batches on the same folder at the same time: refuse. When redoing, the old version goes to anteriores/.
 ```
 
 ### Step 9: the check
 
-**Goal:** the same yardstick for all of them. **Who does it:** ⚙️, and you look at a sample
+**Goal:** the same yardstick for everyone. **Who does it:** ⚙️, and you look at a sample
 
 ```bash
 python3 -m kit consistencia minha-edicao --estilo vertical
@@ -215,7 +217,7 @@ python3 -m kit consistencia minha-edicao --estilo vertical
   isto mede volume, pausa e formato; rosto e legenda, só olhando
 ```
 
-The pause barely changed because the model only cuts from 0.6 s up. With our rule, 0.45 s, the result for the 150 videos is in
+The pause barely changed because the template only cuts from 0.6 s up. With our rule, 0.45 s, the result for the 150 videos is in
 [`exemplo/prova`](exemplo/prova).
 
 To see why the cut follows the sound:
@@ -228,28 +230,28 @@ python3 -m kit pausas minha-edicao/bruto/v001.mp4 minha-edicao/palavras/v001.jso
 
 ## 5. Scheduling and monitoring
 
-There's no scheduling: you run it when the folder fills up. Progress shows on screen, and each video's record is kept in
-`minha-edicao/estado/<estilo>.json`, with its status, time and error. To stop, `Ctrl+C`. To continue, run the same command.
+There's no scheduling: you run it when the folder fills up. Progress shows on screen, and each video's record is in
+`minha-edicao/estado/<estilo>.json`, with the status, the time, and the error. To stop, `Ctrl+C`. To resume, run the same command.
 
-## 6. When something goes wrong
+## 6. When things go wrong
 
-| What appears | What it is | What to do |
+| What shows up | What it is | What to do |
 |---|---|---|
-| `falta aprovar o piloto` | a rule, a raw file or a pilot transcript changed after approval | run the pilot, watch it and approve |
-| `falta o porquê` | rule with a reason of fewer than 5 words | write why you want it that way |
+| `falta aprovar o piloto` | a rule, a raw file, or a pilot transcript changed after approval | run the pilot, watch it, and approve |
+| `falta o porquê` | a rule with a reason shorter than 5 words | write why you want it that way |
 | `conflito em …` | two rules control the same value | keep one |
 | `não passou na conferência: pico …` | audio close to clipping | the kit already retries with a limiter; if it persists, check the recording |
-| `PAREI: … GB livres` | disk hit the minimum | free up space and run the same command |
+| `PAREI: … GB livres` | the disk hit the minimum free space | free up space and run the same command |
 | right numbers and a bad video | the yardstick doesn't see faces or captions | go back to the pilot and write the missing rule |
 
-The failures we found while building are in [`FALHAS.md`](FALHAS.md).
+The failures we found while building it are in [`FALHAS.md`](FALHAS.md).
 
 ## 7. Next steps
 
-- **Another camera or another room:** create a style for it, with its own `foco_x` and `legenda_altura`, and do another pilot.
-- **Long video:** choose the segments first, with [claude-edita-seu-video](https://github.com/inematds/claude-edita-seu-video).
-- **Animation, music and supporting images:** after the batch, on the videos that deserve it, with [editor-de-reels](https://github.com/inematds/editor-de-reels).
-- **Another repetitive task:** the method works without the program. A rule with its reason, a pilot of 3 reviewed by you, and only then the batch.
+- **Another camera or another room:** create a style for it, with its own `foco_x` and `legenda_altura`, and run another pilot.
+- **Long video:** pick the segments first, with [claude-edita-seu-video](https://github.com/inematds/claude-edita-seu-video).
+- **Animation, music, and supporting images:** after the batch, on the videos that deserve it, with [editor-de-reels](https://github.com/inematds/editor-de-reels).
+- **Another repetitive task:** the method works without the program. A rule with a reason, a pilot of 3 reviewed by your own eyes, and only then the batch.
 
-Run from scratch on 12/29/2026, on a clean copy of the repository, with 5 videos: steps 1, 2, 5 (with a ready-made transcript), 7, 8 and 9, plus the checks
-from steps 3 and 4 with the starter brain. The “To build” prompts describe the finished kit; we didn't rebuild the code from them.
+Run from scratch on 12/29/2026, on a clean copy of the repository, with 5 videos: steps 1, 2, 5 (with a ready-made transcript), 7, 8, and 9, plus the checks
+for steps 3 and 4 with the starter brain. The “To build” prompts describe the finished kit; we didn't rebuild the code from them.

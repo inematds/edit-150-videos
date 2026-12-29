@@ -98,7 +98,7 @@ def aprovar(base, estilo):
 
 
 def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, descansa_min=30.0,
-         codificador="libx264", _livre=None, _dorme=time.sleep):
+         codificador="libx264", _livre=None, _dorme=time.sleep, _exige_aceite=True):
     comum.precisa_ffmpeg()
     base = Path(base)
     v = cerebro.carregar(base, estilo)
@@ -114,10 +114,10 @@ def lote(base, estilo, piloto=False, paralelo=2, piso_gb=60.0, trabalha_h=4.0, d
     ap = e.get("aprovado") or {}
     aceito = ap.get("regras") == sig and all(entrada(base, b, v) == ap["itens"][b.stem]
                                              for b in todos if b.stem in ap["itens"])
-    if not piloto and len(todos) > PILOTO and not aceito:
+    if not piloto and _exige_aceite and not aceito:          # vale até para grupo de 1 vídeo
         raise SystemExit("falta aprovar o piloto (ele ainda não rodou, ou uma regra, um bruto ou um texto dele mudou).\n"
                          f"1. python3 -m kit lote {base} --estilo {estilo} --piloto\n"
-                         f"2. assista aos {PILOTO} vídeos em piloto/{estilo}/\n"
+                         f"2. assista aos vídeos em piloto/{estilo}/\n"
                          f"3. python3 -m kit aprovar {base} --estilo {estilo}")
     if piloto:
         todos = todos[:PILOTO]
