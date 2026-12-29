@@ -1,0 +1,68 @@
+{
+  "professores": [
+    "INEMA (nossas próprias correções)"
+  ],
+  "regras": [
+    {
+      "id": "respiro",
+      "regra": "Encurte pausa longa e deixe um respiro no lugar.",
+      "porque": "Pausa grande perde a pessoa, mas cortar tudo deixa a fala atropelada e com cara de robô.",
+      "origem": "escolha nossa para fala direta e curta",
+      "valores": {
+        "pausa_corta_s": 0.45,
+        "pausa_deixa_s": 0.25,
+        "silencio_db": -35
+      }
+    },
+    {
+      "id": "volume",
+      "regra": "Todo vídeo sai no mesmo volume, sem estourar.",
+      "porque": "Quem assiste a dois vídeos seus seguidos não pode precisar mexer no botão de volume.",
+      "origem": "modelo do kit: troque pela sua",
+      "valores": {
+        "volume_lufs": -14,
+        "volume_folga": 0.7,
+        "pico_dbtp": -1.0
+      }
+    },
+    {
+      "id": "enquadramento",
+      "regra": "O rosto fica no centro do quadro em pé: nesta câmera ele está um pouco à direita.",
+      "porque": "No piloto o lado direito do rosto saiu cortado, porque o centro da imagem não é o centro do rosto.",
+      "origem": "correção do piloto 1 (28/12/2026)",
+      "valores": {
+        "formato": "9:16",
+        "foco_x": 0.55
+      }
+    },
+    {
+      "id": "corte-suave",
+      "regra": "Aproxime um pouco a imagem a cada corte, alternando.",
+      "porque": "Sem mudar o quadro, o corte dá um pulo no rosto e parece defeito de gravação.",
+      "origem": "modelo do kit: troque pela sua",
+      "valores": {
+        "zoom_corte": 1.08
+      }
+    },
+    {
+      "id": "legenda",
+      "regra": "Legenda curta abaixo da boca, nunca em cima dela.",
+      "porque": "No piloto a legenda tapou a boca, e quem vê sem som perde a expressão de quem fala.",
+      "origem": "correção do piloto 1 (28/12/2026)",
+      "valores": {
+        "legenda": true,
+        "legenda_palavras": 3,
+        "legenda_altura": 0.83
+      }
+    },
+    {
+      "id": "tamanho",
+      "regra": "Vídeo que passar de 90 segundos volta para você decidir.",
+      "porque": "Vídeo comprido demais pede escolha de trecho, e essa escolha é sua, não da fila.",
+      "origem": "modelo do kit: troque pela sua",
+      "valores": {
+        "duracao_max_s": 90
+      }
+    }
+  ]
+}

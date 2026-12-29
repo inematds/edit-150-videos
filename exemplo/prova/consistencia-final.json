@@ -1,0 +1,45 @@
+{
+  "estilo": "vertical",
+  "veredito": "APROVADO",
+  "brutos": 150,
+  "prontos": 150,
+  "com_erro": {},
+  "faltam": [],
+  "fora_da_regua": {},
+  "ouvir_palavras_no_corte": {},
+  "minutos_que_entraram": 99.9,
+  "minutos_que_sairam": 97.4,
+  "pausas_longas_encurtadas": 576,
+  "volume_lufs": {
+    "antes": {
+      "menor": -22.0,
+      "meio": -19.0,
+      "maior": -17.0,
+      "espalha": 5.0,
+      "desvio": 0.8
+    },
+    "depois": {
+      "menor": -14.6,
+      "meio": -14.2,
+      "maior": -13.9,
+      "espalha": 0.7,
+      "desvio": 0.11
+    }
+  },
+  "maior_pausa_s": {
+    "antes": {
+      "menor": 0.42,
+      "meio": 0.61,
+      "maior": 1.24,
+      "espalha": 0.82,
+      "desvio": 0.13
+    },
+    "depois": {
+      "menor": 0.31,
+      "meio": 0.41,
+      "maior": 0.45,
+      "espalha": 0.14,
+      "desvio": 0.03
+    }
+  }
+}

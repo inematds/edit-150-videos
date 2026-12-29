@@ -185,17 +185,23 @@ def editar(bruto, saida, v, palavras=None, trabalho=None, codificador="libx264",
         ass = trabalho / f"legenda-{hashlib.sha256(saida.name.encode()).hexdigest()[:12]}.ass"
         blocos = legenda(ps, trechos, v, ass)
         fim += f",ass={ass.name}"
-    grafo += [fim + ",format=yuv420p[vo]"] + som + [junta + segundo]
+    grafo += [fim + ",format=yuv420p[vo]"] + som
     tmp = trabalho / f"{saida.stem}.parcial.mp4"
     cod = {"libx264": ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"],
            "h264_nvenc": ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "23"],
            "h264_videotoolbox": ["-c:v", "h264_videotoolbox", "-b:v", "8M"]}[codificador]
-    comum.rodar(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", bruto, "-filter_complex",
-                 ";".join(grafo), "-map", "[vo]", "-map", "[ao]", *cod, "-threads", threads, "-c:a", "aac",
-                 "-b:a", "160k", "-movflags", "+faststart", tmp], pasta=trabalho)
-    comum.inteiro(tmp)
-    depois = medir(tmp, v)
-    erros = reprova(depois, v, dur)
+    # a compressão do som às vezes levanta o pico; só nesse caso, segunda tentativa com limitador
+    teto = 10 ** ((v["pico_dbtp"] - 1.5) / 20)
+    for limita in ("", f"alimiter=limit={teto:.4f}:level=false:attack=2:release=50,"):
+        ultimo = junta + segundo.replace("aresample=48000", limita + "aresample=48000")
+        comum.rodar(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", bruto, "-filter_complex",
+                     ";".join(grafo + [ultimo]), "-map", "[vo]", "-map", "[ao]", *cod, "-threads", threads, "-c:a", "aac",
+                     "-b:a", "160k", "-movflags", "+faststart", tmp], pasta=trabalho)
+        comum.inteiro(tmp)
+        depois = medir(tmp, v)
+        erros = reprova(depois, v, dur)
+        if depois["pico"] <= v["pico_dbtp"]:
+            break
     if erros:
         raise comum.Falha("não passou na conferência: " + "; ".join(erros))
     dig = comum.digital(tmp)
